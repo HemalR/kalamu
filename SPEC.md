@@ -745,8 +745,11 @@ hint that `init --tour` exists.
 marked block telling agents that work requiring the human (a decision, a
 credential, a manual step) must be recorded as a task via
 `kalamu add ... --assign human`, not just mentioned in chat. The block is
-appended to every `CLAUDE.md`/`AGENTS.md` that exists at the root, or a new
-`AGENTS.md` is created when neither does. It also tells agents never to cite a
+added to each independent root agent document. If `CLAUDE.md` imports an
+existing `AGENTS.md` on its own line, only `AGENTS.md` receives the block.
+Re-initialisation removes duplicate managed blocks in the importing file,
+including the issue tracker pointer when using `--wayfinder`. If neither
+document exists, create `AGENTS.md`. It also tells agents never to cite a
 bare node ID to the human: user-facing mentions carry the node's Markdown deep
 link — the `Link:` line already echoed by `add`/`done`/`start`/`next`, or
 `kalamu link <id>` for any other node.

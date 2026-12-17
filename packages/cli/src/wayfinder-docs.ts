@@ -71,11 +71,7 @@ const POINTER_END = "<!-- /kalamu:wayfinder -->";
 const POINTER_BLOCK = [
   POINTER_MARKER,
   "",
-  "## Agent skills",
-  "",
-  "### Issue tracker",
-  "",
-  'Issues live in Kalamu (use the `kalamu` CLI). See `docs/agents/issue-tracker.md` — its "Wayfinding operations" section is what `/wayfinder` consults.',
+  "See `docs/agents/issue-tracker.md` for Kalamu and Wayfinding operations.",
   POINTER_END,
   "",
 ].join("\n");

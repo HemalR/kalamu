@@ -149,6 +149,18 @@ describe("init agent docs", () => {
     }
   });
 
+  it("keeps both managed blocks in the imported agent doc only", () => {
+    const path = join(cwd, "CLAUDE.md");
+    const old = readFileSync(join(cwd, "AGENTS.md"), "utf8");
+    writeFileSync(path, `@AGENTS.md\n${old}\nKeep this.\n`);
+    commands.init(cwd, { wayfinder: true });
+    const clean = readFileSync(path, "utf8");
+    expect(clean.trim()).toMatch(/^@AGENTS\.md\s+Keep this\.$/);
+    expect(readFileSync(join(cwd, "AGENTS.md"), "utf8")).toContain("<!-- kalamu:wayfinder -->");
+    commands.init(cwd, { wayfinder: true });
+    expect(readFileSync(path, "utf8")).toBe(clean);
+  });
+
   it("refreshes a stale block in place without touching surrounding text", () => {
     const dir = mkdtempSync(join(tmpdir(), "kalamu-stale-"));
     try {
